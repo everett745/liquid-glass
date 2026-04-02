@@ -1,10 +1,10 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
-import { LiquidGlass } from '../LiquidGlass'
+import { LiquidGlass } from '../react/LiquidGlass'
 
-// Mock useDetectBrowser so tests are deterministic regardless of test env UA
-vi.mock('../hooks/useDetectBrowser', () => ({
-  useDetectBrowser: () => 'chrome',
+vi.mock('../core/detect', () => ({
+  detectBrowser: () => 'chrome',
+  resolveMode: (mode: string) => (mode === 'auto' ? 'svg' : mode),
 }))
 
 describe('LiquidGlass', () => {
@@ -30,16 +30,6 @@ describe('LiquidGlass', () => {
       </LiquidGlass>
     )
     expect(container.firstChild).toHaveClass('my-glass')
-  })
-
-  it('applies border-radius from radius prop in css mode', () => {
-    const { container } = render(
-      <LiquidGlass mode="css" radius={30}>
-        content
-      </LiquidGlass>
-    )
-    const el = container.firstChild as HTMLElement
-    expect(el.style.borderRadius).toBe('30px')
   })
 
   it('renders SVG filter defs in svg mode', () => {

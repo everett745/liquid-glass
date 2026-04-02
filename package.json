@@ -8,12 +8,19 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/liquid-glass.js",
-      "require": "./dist/liquid-glass.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/liquid-glass.cjs"
+    },
+    "./vanilla": {
+      "types": "./dist/index.vanilla.d.ts",
+      "import": "./dist/liquid-glass.vanilla.js",
+      "require": "./dist/liquid-glass.vanilla.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "dev": "vite build --watch",
@@ -32,6 +39,7 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
+    "@types/node": "^25.5.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@typescript-eslint/eslint-plugin": "^8.31.0",
@@ -47,6 +55,7 @@
     "react-dom": "^19.1.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.3",
+    "vite-plugin-dts": "^4.5.4",
     "vitest": "^3.1.2"
   }
 }
